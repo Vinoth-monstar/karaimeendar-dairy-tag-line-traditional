@@ -11,9 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DairyProductsRouteImport } from './routes/dairy-products'
+import { Route as FaviconDoticoRouteImport } from './routes/favicon[.]ico'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as IconsFilenameRouteImport } from './routes/icons.$filename'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiFilesSplatRouteImport } from './routes/api/files.$'
 
@@ -25,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const DairyProductsRoute = DairyProductsRouteImport.update({
   id: '/dairy-products',
   path: '/dairy-products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaviconDoticoRoute = FaviconDoticoRouteImport.update({
+  id: '/favicon.ico',
+  path: '/favicon.ico',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
@@ -42,6 +49,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IconsFilenameRoute = IconsFilenameRouteImport.update({
+  id: '/icons/$filename',
+  path: '/icons/$filename',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -56,18 +68,22 @@ const ApiFilesSplatRoute = ApiFilesSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dairy-products': typeof DairyProductsRoute
+  '/favicon.ico': typeof FaviconDoticoRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/icons/$filename': typeof IconsFilenameRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dairy-products': typeof DairyProductsRoute
+  '/favicon.ico': typeof FaviconDoticoRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/icons/$filename': typeof IconsFilenameRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
 }
@@ -75,9 +91,11 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/dairy-products': typeof DairyProductsRoute
+  '/favicon.ico': typeof FaviconDoticoRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/icons/$filename': typeof IconsFilenameRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
 }
@@ -86,27 +104,33 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/dairy-products'
+    | '/favicon.ico'
     | '/llms.txt'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/icons/$filename'
     | '/api/auth/$'
     | '/api/files/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/dairy-products'
+    | '/favicon.ico'
     | '/llms.txt'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/icons/$filename'
     | '/api/auth/$'
     | '/api/files/$'
   id:
     | '__root__'
     | '/'
     | '/dairy-products'
+    | '/favicon.ico'
     | '/llms.txt'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/icons/$filename'
     | '/api/auth/$'
     | '/api/files/$'
   fileRoutesById: FileRoutesById
@@ -114,9 +138,11 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DairyProductsRoute: typeof DairyProductsRoute
+  FaviconDoticoRoute: typeof FaviconDoticoRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  IconsFilenameRoute: typeof IconsFilenameRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiFilesSplatRoute: typeof ApiFilesSplatRoute
 }
@@ -135,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/dairy-products'
       fullPath: '/dairy-products'
       preLoaderRoute: typeof DairyProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favicon.ico': {
+      id: '/favicon.ico'
+      path: '/favicon.ico'
+      fullPath: '/favicon.ico'
+      preLoaderRoute: typeof FaviconDoticoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/llms.txt': {
@@ -158,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/icons/$filename': {
+      id: '/icons/$filename'
+      path: '/icons/$filename'
+      fullPath: '/icons/$filename'
+      preLoaderRoute: typeof IconsFilenameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -178,9 +218,11 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DairyProductsRoute: DairyProductsRoute,
+  FaviconDoticoRoute: FaviconDoticoRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  IconsFilenameRoute: IconsFilenameRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiFilesSplatRoute: ApiFilesSplatRoute,
 }

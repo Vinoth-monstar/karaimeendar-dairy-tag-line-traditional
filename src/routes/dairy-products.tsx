@@ -19,7 +19,7 @@ function DairyCatalogue() {
       <div className="page-width pt-12 sm:pt-16">
         <p className="eyebrow"><MapPin size={14} /> WEST VANDIKKARA STREET, THANJAVUR</p>
         <h1 className="mt-3 max-w-3xl font-display text-4xl leading-tight sm:text-6xl">Karaimeendar Paalpannai product catalogue</h1>
-        <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">Explore the dairy’s 19 products in English and Tamil. Tap a product to ask about its price, pack sizes and availability on WhatsApp.</p>
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">Our Thanjavur milk shop lists cow milk, packaged buffalo milk, curd, cow milk ghee and palkova. Browse all {products.length} products in English and Tamil, then tap one to ask about today’s stock, price or pack sizes on WhatsApp.</p>
         <p lang="ta" className="mt-2 max-w-2xl text-sm leading-7">தஞ்சாவூர் பால்பண்ணையில் கிடைக்கும் பால், தயிர், நெய், பனீர் மற்றும் பிற பொருட்களின் பட்டியல். இன்றைய இருப்பை வாட்ஸ்ஆப்பில் கேட்கலாம்.</p>
         <nav aria-label="Catalogue categories" className="mt-6 flex flex-wrap gap-2">
           {categories.filter(c => c.id !== 'all').map(c => <a key={c.id} href={'#' + c.id} className="button-outline">{c.name}</a>)}

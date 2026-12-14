@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <title>Karaimeendar milk bottle</title>
+  <rect width="96" height="96" rx="19" fill="#193d66"/>
+  <path fill="#faf5e7" d="M36 26h24v8c0 4 2 7 6 11 4 4 6 8 6 14v17a7 7 0 0 1-7 7H31a7 7 0 0 1-7-7V59c0-6 2-10 6-14 4-4 6-7 6-11z"/>
+  <rect x="33" y="13" width="30" height="9" rx="3" fill="#c8dfa8"/>
+  <path fill="#235b86" d="M48 45c-2 5-10 12-10 19a10 10 0 0 0 20 0c0-7-8-14-10-19z"/>
+</svg>
