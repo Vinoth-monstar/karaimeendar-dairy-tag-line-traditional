@@ -102,6 +102,12 @@ export const seo: SeoConfig = {
     },
     {
       "path": "/sitemap.xml"
+    },
+    {
+      "path": "/ta"
+    },
+    {
+      "path": "/ta/dairy-products"
     }
   ],
   "paths": [
@@ -111,7 +117,9 @@ export const seo: SeoConfig = {
     "/icons/$filename",
     "/llms.txt",
     "/robots.txt",
-    "/sitemap.xml"
+    "/sitemap.xml",
+    "/ta",
+    "/ta/dairy-products"
   ]
 }
 
