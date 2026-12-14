@@ -6,9 +6,10 @@ import { milkFlavours } from '@/data/milk-flavours'
 import type { MilkFlavour } from '@/data/milk-flavours'
 import type { createMilkScene } from '@/lib/milk-scene'
 
-type Props = { onStory: (id: string) => void; catalogueHref: string }
+type Props = { onStory: (id: string) => void; storyOpen: boolean; catalogueHref: string }
 type CrateItem = { flavour: MilkFlavour; litres: number; count: number }
 const flavours: MilkFlavour[] = ['cow', 'rose', 'badam']
+const slideDuration = 6000
 const volumes = [0.5, 1, 2]
 const glyphs = 'COWRSEBADMILK'
 const volumeLabel = (litres: number) => litres === 0.5 ? '½ L' : `${litres} L`
@@ -31,7 +32,7 @@ function CreamWord({ word, side }: { word: string; side: 'left' | 'right' }) {
   </div>
 }
 
-export function MilkHero({ onStory, catalogueHref }: Props) {
+export function MilkHero({ onStory, storyOpen, catalogueHref }: Props) {
   const [flavour, setFlavour] = useState<MilkFlavour>('cow')
   const [litres, setLitres] = useState(1)
   const [motion, setMotion] = useState<boolean | null>(null)
@@ -41,6 +42,11 @@ export function MilkHero({ onStory, catalogueHref }: Props) {
   const [crate, setCrate] = useState<CrateItem[]>([])
   const [addition, setAddition] = useState(0)
   const [announcement, setAnnouncement] = useState('')
+  const [inView, setInView] = useState(false)
+  const [overControl, setOverControl] = useState(false)
+  const [keyboardFocus, setKeyboardFocus] = useState(false)
+  const [crateOpen, setCrateOpen] = useState(false)
+  const hero = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const scene = useRef<ReturnType<typeof createMilkScene> | null>(null)
@@ -48,6 +54,7 @@ export function MilkHero({ onStory, catalogueHref }: Props) {
   current.current = { flavour, litres, motion }
   const milk = milkFlavours[flavour]
   const index = flavours.indexOf(flavour)
+  const rotating = motion === true && inView && !overControl && !keyboardFocus && !storyOpen && !crateOpen
   const count = crate.reduce((total, item) => total + item.count, 0)
   const request = crate.map(item => `${item.count} × ${volumeLabel(item.litres)} ${milkFlavours[item.flavour].name}`).join(', ')
 
@@ -79,6 +86,31 @@ export function MilkHero({ onStory, catalogueHref }: Props) {
   useEffect(() => { scene.current?.setMotion(motion === true) }, [motion])
   useEffect(() => { scene.current?.setVolume(litres) }, [litres])
 
+  useEffect(() => {
+    const element = hero.current
+    if (!element) return
+    let onScreen = false
+    const update = () => setInView(onScreen && !document.hidden)
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.intersectionRatio >= .2
+      update()
+    }, { threshold: .2 })
+    observer.observe(element)
+    document.addEventListener('visibilitychange', update)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', update)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!rotating) return
+    const timer = window.setTimeout(() => {
+      if (!document.hidden) setFlavour(flavours[(index + 1) % flavours.length])
+    }, slideDuration)
+    return () => window.clearTimeout(timer)
+  }, [rotating, index, litres, addition])
+
   function addToCrate() {
     setCrate(items => {
       const existing = items.find(item => item.flavour === flavour && item.litres === litres)
@@ -91,7 +123,14 @@ export function MilkHero({ onStory, catalogueHref }: Props) {
   }
 
   return (
-    <section className="milk-hero" data-flavour={flavour} data-ready={ready} data-motion={motion === null ? 'initialising' : motion ? 'playing' : 'paused'} aria-labelledby="hero-heading">
+    <section ref={hero} className="milk-hero" data-flavour={flavour} data-ready={ready} data-motion={motion === null ? 'initialising' : motion ? 'playing' : 'paused'} aria-labelledby="hero-heading"
+      onPointerOver={event => setOverControl(event.pointerType === 'mouse' && !!(event.target as Element).closest('button, a'))}
+      onPointerLeave={() => setOverControl(false)}
+      onPointerDown={event => { if ((event.target as Element).closest('button, a')) setOverControl(true) }}
+      onPointerUp={event => { if (event.pointerType !== 'mouse') setOverControl(false) }}
+      onPointerCancel={() => setOverControl(false)}
+      onFocus={event => setKeyboardFocus(event.target.matches(':focus-visible'))}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false) }}>
       <div className="pour-stage">
         <div className="pour-intro"><p className="pour-location"><MapPin size={13} /> Thanjavur, Tamil Nadu</p>
           <h1 id="hero-heading">A little tradition.<br /><em>In every pour.</em></h1>
@@ -115,14 +154,14 @@ export function MilkHero({ onStory, catalogueHref }: Props) {
       <div className="pour-controls">
         <div className="pour-feature">
           <span className="pour-caption">Featured milk <b>0{index + 1} / 03</b></span>
-          <div className="flavour-stepper"><button aria-label="Previous milk" onClick={() => setFlavour(flavours[(index + 2) % 3])}><ArrowLeft /></button>
-            <strong aria-live="polite">{milk.name}</strong>
-            <button aria-label="Next milk" onClick={() => setFlavour(flavours[(index + 1) % 3])}><ArrowRight /></button></div>
+          <div className="flavour-stepper"><button aria-label="Previous milk" onClick={() => setFlavour(flavours[(index + flavours.length - 1) % flavours.length])}><ArrowLeft /></button>
+            <strong aria-live={rotating ? 'off' : 'polite'}>{milk.name}</strong>
+            <button aria-label="Next milk" onClick={() => setFlavour(flavours[(index + 1) % flavours.length])}><ArrowRight /></button></div>
         </div>
         <button className="pour-story" onClick={() => onStory(`${flavour}-milk`)}><Play size={15} fill="currentColor" /> Watch the story</button>
         <div className="pour-order">
           <button className="add-crate" onClick={addToCrate}><Plus size={18} /> Add to crate <span className="volume-window"><span key={litres}>{volumeLabel(litres)}</span></span></button>
-          <button className="open-crate" onClick={() => dialog.current?.showModal()} aria-label={`View enquiry crate, ${count} ${count === 1 ? 'item' : 'items'}`}><ShoppingBasket size={21} /><span>{count}</span>
+          <button className="open-crate" onClick={() => { dialog.current?.showModal(); setCrateOpen(true) }} aria-label={`View enquiry crate, ${count} ${count === 1 ? 'item' : 'items'}`}><ShoppingBasket size={21} /><span>{count}</span>
             {addition > 0 && <i key={addition} className="crate-drop" aria-hidden="true" />}</button>
         </div>
       </div>
@@ -130,7 +169,7 @@ export function MilkHero({ onStory, catalogueHref }: Props) {
         <button type="button" onClick={() => setMotion(!motion)} aria-label={motion ? 'Pause hero animations' : 'Play hero animations'}>{motion ? <Pause size={12} /> : <Play size={12} />} {motion ? 'Pause motion' : 'Play motion'}</button>
       </div>
       <span className="sr-only" role="status">{announcement}</span>
-      <dialog className="enquiry-crate" ref={dialog} aria-labelledby="crate-heading">
+      <dialog className="enquiry-crate" ref={dialog} onClose={() => setCrateOpen(false)} aria-labelledby="crate-heading">
         <div className="crate-heading"><h2 id="crate-heading">Your milk crate</h2><button aria-label="Close crate" onClick={() => dialog.current?.close()}><X size={21} /></button></div>
         {crate.length ? <><p>Ask the dairy about availability, pack sizes and prices.</p><ul>
           {crate.map(item => <li key={`${item.flavour}-${item.litres}`}><span><strong>{milkFlavours[item.flavour].name}</strong><small>{item.count} × {volumeLabel(item.litres)} requested</small></span>

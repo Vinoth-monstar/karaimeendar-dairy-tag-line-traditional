@@ -50,7 +50,7 @@ function DairyHome() {
       </header>
 
       <main id="main-content">
-        <MilkHero catalogueHref="#products" onStory={(id) => setSelected(products.find((product) => product.id === id) ?? products[0])} />
+        <MilkHero catalogueHref="#products" storyOpen={selected !== null} onStory={(id) => setSelected(products.find((product) => product.id === id) ?? products[0])} />
 
         <section className="values-strip border-b border-line" aria-label="Our values">
           <div className="page-width grid grid-cols-2 gap-x-5 gap-y-6 py-8 md:grid-cols-4">
