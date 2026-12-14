@@ -90,6 +90,12 @@ export const seo: SeoConfig = {
     },
     {
       "path": "/sitemap.xml"
+    },
+    {
+      "path": "/dairy-products",
+      "title": "Milk, Ghee & Paneer in Thanjavur | Karaimeendar Paalpannai",
+      "description": "Browse 19 products from Karaimeendar Paalpannai in Thanjavur, including cow milk, butter, ghee, paneer, palkova and flavoured milk. Enquire about today’s stock.",
+      "summary": "This is the full product list for Karaimeendar Paalpannai in Thanjavur, grouped into milk, dairy products, flavoured drinks and homemade essentials. Each entry links to a product enquiry."
     }
   ],
   "paths": [
