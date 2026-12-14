@@ -55,6 +55,7 @@ export function DairyCatalogue() {
           <address className="not-italic">{t("Karaimeendar Dairy", "Karaimeendar பால் பண்ணை")}<br />{t("36/2341, West Vandikkara Street, Thanjavur 613001, Tamil Nadu", "36/2341, மேற்கு வண்டிக்காரத் தெரு, தஞ்சாவூர் 613001, தமிழ்நாடு")}</address>
           <a href="tel:+919843031867" className="inline-flex min-h-11 items-center underline">{t("Call 9843031867", "அழைக்க 9843031867")}</a>
           <a href={directionsUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{t("Get directions", "வழியைக் காண்க")}</a>
+          <a href="https://monstarx.com" className="inline-flex min-h-11 items-center text-xs font-semibold text-white underline underline-offset-4 hover:text-lime">Designed by MonstarX</a>
         </div>
       </footer>
     </main>
