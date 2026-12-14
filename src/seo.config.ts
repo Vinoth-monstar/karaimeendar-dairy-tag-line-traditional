@@ -6,19 +6,30 @@
 import type { SeoConfig } from '@/lib/monstarx/seo'
 
 export const seo: SeoConfig = {
-  "siteUrl": "",
-  "siteName": "KARAIMEENDAR DAIRY Tag Line Traditional",
-  "defaultTitle": "Karaimeendar Dairy | Traditional Taste • Pure Quality | Thanjavur",
-  "titleTemplate": "%s · Karaimeendar Dairy",
-  "defaultDescription": "Discover Karaimeendar Dairy in Thanjavur: milk, curd, cow milk ghee, paneer, traditional sweets, flavoured milk and homemade essentials. Call 9843031867 or visit West Vandikkara Street.",
-  "keywords": [],
-  "locale": "en",
+  "siteUrl": "https://www.karaimeendarpaalpannai.com",
+  "siteName": "Karaimeendar Paalpannai",
+  "defaultTitle": "Karaimeendar Paalpannai | Milk & Dairy in Thanjavur",
+  "titleTemplate": "%s",
+  "defaultDescription": "Visit Karaimeendar Paalpannai on West Vandikkara Street, Thanjavur for cow milk, curd, ghee, paneer and palkova. Call 9843031867 for today’s availability.",
+  "keywords": [
+    "Karaimeendar Paalpannai",
+    "paalpannai Thanjavur",
+    "paal pannai Thanjavur",
+    "தஞ்சாவூர் பால்பண்ணை",
+    "தஞ்சாவூர் பால் பண்ணை",
+    "Tanjore dairy shop",
+    "cow milk Thanjavur",
+    "cow milk ghee Thanjavur",
+    "paneer Thanjavur",
+    "palkova Thanjavur"
+  ],
+  "locale": "en-IN",
   "themeColor": "",
   "image": "https://files.monstarx.app/l6srheyacy/public/images/cow-milk.webp",
   "imageAlt": "Cow milk in a clear bottle and tumbler, an illustrative Karaimeendar Dairy product photograph.",
   "twitterSite": "",
   "twitterCard": "summary_large_image",
-  "indexable": false,
+  "indexable": true,
   "robots": {
     "mode": "allow",
     "disallow": [],
@@ -32,17 +43,17 @@ export const seo: SeoConfig = {
   },
   "llms": {
     "enabled": true,
-    "summary": "",
-    "notes": ""
+    "summary": "Karaimeendar Paalpannai, also known as Karaimeendar Dairy or Karaimeendar Paal Pannai, is a dairy shop at 36/2341, West Vandikkara Street, Thanjavur, Tamil Nadu 613001. The catalogue includes cow milk, curd, cow milk ghee, paneer, palkova, rose milk and badam milk.",
+    "notes": "Call +91 98430 31867 or +91 99434 62059 for current stock, prices and pack sizes before travelling from Thiruvaiyaru, Papanasam, Kumbakonam or Tiruchirappalli (Trichy). Delivery availability must be confirmed with the shop for the specific address."
   },
   "organization": {
-    "name": "KARAIMEENDAR DAIRY Tag Line Traditional",
-    "type": "Organization",
-    "logo": null,
+    "name": "Karaimeendar Dairy (Karaimeendar Paalpannai)",
+    "type": "LocalBusiness",
+    "logo": "https://files.monstarx.app/l6srheyacy/public/uploads/chat/z61mb9ysx9/WhatsApp_Image_2026-12-11_at_11.41.01_AM.jpeg",
     "sameAs": [],
-    "email": "",
-    "phone": "",
-    "address": ""
+    "email": "karaimeendar1960@gmail.com",
+    "phone": "+91 98430 31867",
+    "address": "36/2341, West Vandikkara Street, Thanjavur, Tamil Nadu 613001, India"
   },
   "verification": {
     "google": "",
@@ -50,13 +61,26 @@ export const seo: SeoConfig = {
     "yandex": "",
     "pinterest": ""
   },
-  "faq": [],
+  "faq": [
+    {
+      "q": "Where is Karaimeendar Paalpannai in Thanjavur?",
+      "a": "The shop is at 36/2341, West Vandikkara Street, Thanjavur, Tamil Nadu 613001. Call 9843031867 for directions or to check stock before visiting."
+    },
+    {
+      "q": "What can I ask for at the paal pannai?",
+      "a": "The catalogue includes cow milk, buffalo milk, curd, butter, cow milk ghee, paneer, palkova, rose milk and badam milk. Ask the shop for today’s prices and available pack sizes."
+    },
+    {
+      "q": "தஞ்சாவூர் பால் பண்ணையில் என்ன கிடைக்கும்?",
+      "a": "பசும்பால், தயிர், நெய், பனீர், பால்கோவா, ரோஸ் மில்க், பாதாம் பால் ஆகியவை பட்டியலில் உள்ளன. இன்றைய இருப்பு மற்றும் விலையை அறிய 9843031867 என்ற எண்ணை அழைக்கலாம்."
+    }
+  ],
   "pages": [
     {
       "path": "/",
-      "title": "Karaimeendar Dairy | Traditional Taste • Pure Quality",
-      "description": "Explore all 19 products from Karaimeendar Dairy, Thanjavur. Milk, dairy favourites, rose milk, badam milk and homemade essentials. Call 9843031867.",
-      "summary": "Karaimeendar Dairy offers 19 milk, dairy, beverage and homemade products at 36/2341, West Vandikkara Street, Thanjavur – 613001, Tamil Nadu. Contact 9843031867, 9943462059 or karaimeendar1960@gmail.com. Each product has an illustrative animated photo story. Enquire for current prices and availability."
+      "title": "Karaimeendar Paalpannai | Milk & Dairy in Thanjavur",
+      "description": "Visit Karaimeendar Paalpannai on West Vandikkara Street, Thanjavur for cow milk, curd, ghee, paneer and palkova. Call 9843031867 for today’s availability.",
+      "summary": "Karaimeendar Paalpannai, also known as Karaimeendar Dairy or Karaimeendar Paal Pannai, is a dairy shop at 36/2341, West Vandikkara Street, Thanjavur, Tamil Nadu 613001. The catalogue includes cow milk, curd, cow milk ghee, paneer, palkova, rose milk and badam milk."
     },
     {
       "path": "/llms.txt"
