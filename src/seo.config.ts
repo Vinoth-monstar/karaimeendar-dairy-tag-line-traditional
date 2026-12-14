@@ -24,7 +24,7 @@ export const seo: SeoConfig = {
     "palkova Thanjavur"
   ],
   "locale": "en-IN",
-  "themeColor": "",
+  "themeColor": "#193d66",
   "image": "https://raw.githubusercontent.com/Vinoth-monstar/karaimeendar-dairy-tag-line-traditional/a96cde7553b3937f4326b61b26afaab83c69cb6c/public/social/karaimeendar-paalpannai.jpg",
   "imageAlt": "Karaimeendar Paalpannai, Thanjavur. The dairy seal and Tamil name beside milk being poured into a glass, a milk bottle and a bowl of curd.",
   "twitterSite": "",
@@ -43,8 +43,8 @@ export const seo: SeoConfig = {
   },
   "llms": {
     "enabled": true,
-    "summary": "Karaimeendar Paalpannai, also known as Karaimeendar Dairy or Karaimeendar Paal Pannai, is a dairy shop at 36/2341, West Vandikkara Street, Thanjavur, Tamil Nadu 613001. The catalogue includes cow milk, curd, cow milk ghee, paneer, palkova, rose milk and badam milk.",
-    "notes": "Call +91 98430 31867 or +91 99434 62059 for current stock, prices and pack sizes before travelling from Thiruvaiyaru, Papanasam, Kumbakonam or Tiruchirappalli (Trichy). Delivery availability must be confirmed with the shop for the specific address."
+    "summary": "Karaimeendar Paalpannai (Karaimeendar Dairy, also written Karaimeendar Paal Pannai) is a milk and dairy shop at 36/2341, West Vandikkara Street, Thanjavur (Tanjore), Tamil Nadu 613001, India. The bilingual catalogue lists 19 products, including cow milk, packaged buffalo milk, curd, butter, cow milk ghee, paneer and palkova.",
+    "notes": "தஞ்சாவூர் பால் பண்ணை (பால்பண்ணை): பசும்பால், எருமைப்பால், தயிர், பசுநெய், பனீர், பால்கோவா உள்ளிட்ட பொருட்களின் பெயர்களைத் தமிழிலும் ஆங்கிலத்திலும் பார்க்கலாம்.\n\n## Milk and the dairy catalogue\n\n- [Milk varieties](https://karaimeendarpaalpannai.com/dairy-products#milk) — Cow milk (பசும்பால்), packaged cow milk, packaged homogenized and pasteurized milk, and packaged buffalo milk (எருமைப்பால்).\n- [Curd, ghee, paneer and milk sweets](https://karaimeendarpaalpannai.com/dairy-products#dairy) — Cow curd, packaged curd, cow milk butter, cow milk ghee (பசுநெய்), paneer, palkova (பால்கோவா), milk cream and sweetless kova for making sweets.\n- [Flavoured milk and drinks](https://karaimeendarpaalpannai.com/dairy-products#beverages) — Rose milk, badam milk (பாதாம் பால்) and lassi.\n- [Kitchen essentials](https://karaimeendarpaalpannai.com/dairy-products#essentials) — Homemade cold-pressed gingelly oil, homemade coconut oil, homemade idli and dosa batter, and packaged half-cooked chapathi.\n\n## Visiting the Thanjavur shop\n\n- [Directions and contact details](https://karaimeendarpaalpannai.com/#visit) — Call +91 98430 31867 or +91 99434 62059 for current stock, prices and pack sizes. The shop also takes product enquiries on WhatsApp at +91 98430 31867.\n- Visitors travelling from Thiruvaiyaru, Papanasam, Kumbakonam or Tiruchirappalli (Trichy) can check availability before making the trip. For a delivery enquiry, give the shop your locality so it can confirm whether it serves that address."
   },
   "organization": {
     "name": "Karaimeendar Dairy (Karaimeendar Paalpannai)",
