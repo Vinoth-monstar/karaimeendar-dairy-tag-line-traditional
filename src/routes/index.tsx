@@ -37,7 +37,7 @@ function DairyHome() {
       <header className="site-header relative z-30 bg-cream">
         <div className="page-width flex h-[88px] items-center justify-between gap-4">
           <Link to="/" search={defaults} className="flex min-w-0 items-center gap-2.5" aria-label="Karaimeendar Dairy home">
-            <img src={logo} alt="Karaimeendar Dairy logo" width={60} height={60} className="size-13 shrink-0 rounded-full bg-white object-contain sm:size-[60px]" />
+            <img crossOrigin="anonymous" src={logo} alt="Karaimeendar Dairy logo" width={60} height={60} className="size-13 shrink-0 rounded-full bg-white object-contain sm:size-[60px]" />
             <span className="min-w-0"><span className="block text-[15px] font-extrabold tracking-[0.025em] text-navy sm:text-[18px]">KARAIMEENDAR</span><span className="mt-0.5 block text-[10px] font-semibold tracking-[0.33em] text-muted">DAIRY <span className="ml-1 text-blue">—</span></span></span>
           </Link>
           <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
@@ -100,7 +100,7 @@ function DairyHome() {
 
       <footer className="bg-cream">
         <div className="page-width flex flex-col items-center justify-between gap-6 py-9 sm:flex-row">
-          <Link to="/" search={defaults} className="flex items-center gap-3"><img src={logo} alt="Karaimeendar Dairy" width={43} height={43} loading="lazy" className="size-11 rounded-full bg-white object-contain" /><span><span className="block text-[13px] font-extrabold tracking-wide text-navy">KARAIMEENDAR DAIRY</span><span className="mt-1 block text-[10px] text-muted">Traditional Taste • Pure Quality</span></span></Link>
+          <Link to="/" search={defaults} className="flex items-center gap-3"><img crossOrigin="anonymous" src={logo} alt="Karaimeendar Dairy" width={43} height={43} loading="lazy" className="size-11 rounded-full bg-white object-contain" /><span><span className="block text-[13px] font-extrabold tracking-wide text-navy">KARAIMEENDAR DAIRY</span><span className="mt-1 block text-[10px] text-muted">Traditional Taste • Pure Quality</span></span></Link>
           <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-6 text-[11px] font-semibold text-muted"><Link to="/" search={search} hash="products" className="hover:text-blue">Our Products</Link><Link to="/" search={search} hash="our-story" className="hover:text-blue">Our Story</Link><Link to="/" search={search} hash="visit" className="hover:text-blue">Contact Us</Link></nav>
           <Link to="/" search={search} hash="" className="flex size-9 items-center justify-center rounded-full border border-line bg-transparent text-navy hover:bg-sand" aria-label="Back to top"><ArrowDown size={15} className="rotate-180" /></Link>
         </div>

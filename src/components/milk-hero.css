@@ -112,31 +112,37 @@
   .pour-intro, .volume-picker { top: 21px; }
   .pour-location, .volume-picker > span, .pour-caption { font-size: 8px; }
   .pour-intro h1 { font-size: 24px; margin-top: 8px; }
-  .volume-picker button { min-width: 32px; min-height: 32px; font-size: 10px; }
+  .volume-picker button { font-size: 12px; }
   .pour-description { display: none; }
   .cream-left { top: 40%; right: 57%; --glyph: 15.5cqw; }
   .cream-left[data-length="4"] { --glyph: 11.8cqw; }
   .cream-left[data-length="5"] { --glyph: 9.5cqw; }
   .cream-right { top: 33%; left: 56%; --glyph: 14.5cqw; }
-  .pour-controls { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 5px; padding: 0 0 7px; }
-  .pour-story { grid-column: 1 / -1; justify-self: start; grid-row: 2; min-height: 36px; font-size: 11px; }
+  .pour-controls { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px; padding: 0 0 10px; }
+  .pour-story { justify-self: end; font-size: 12px; }
   .flavour-stepper { gap: 4px; }
   .flavour-stepper strong { min-width: 72px; font-size: 19px; }
-  .flavour-stepper button { width: 32px; height: 36px; }
   .pour-feature { gap: 5px; }
-  .pour-order { align-self: flex-end; gap: 4px; }
-  .add-crate, .open-crate { min-height: 41px; font-size: 11px; }
-  .add-crate { padding: 0 10px; gap: 4px; }
-  .open-crate { padding: 0 8px; }
-  .pour-footer { font-size: 10px; }
+  .pour-order { grid-column: 1 / -1; gap: 8px; }
+  .add-crate { flex: 1; }
+  .pour-footer { font-size: 11px; }
 }
 @media (max-width: 370px) {
   .milk-hero { --edge: 13px; }
+  .pour-intro h1 { font-size: 20px; }
   .flavour-stepper strong { min-width: 65px; font-size: 17px; }
-  .add-crate { font-size: 10px; padding-inline: 7px; }
-  .pour-order { gap: 2px; }
-  .open-crate { padding-inline: 6px; }
-  .volume-window { min-width: 28px; padding-left: 4px; }
+}
+@media (max-width: 700px), (pointer: coarse) and (max-width: 950px) {
+  .volume-picker button, .flavour-stepper button, .crate-heading button { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+  .pour-footer > *, .enquiry-crate li button { min-height: 44px; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .pour-stage { height: clamp(240px, 65svh, 340px); }
+  .pour-intro, .volume-picker { top: 12px; }
+  .pour-intro h1 { font-size: 22px; margin-top: 7px; }
+  .pour-description { display: none; }
+  .cream-left { top: 60%; }
+  .cream-right { top: 53%; }
 }
 
 @media (prefers-reduced-motion: reduce) { .milk-hero .opening-drop { display: none; } }

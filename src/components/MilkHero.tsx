@@ -50,8 +50,9 @@ export function MilkHero({ onStory, storyOpen, catalogueHref }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const scene = useRef<ReturnType<typeof createMilkScene> | null>(null)
-  const current = useRef({ flavour, litres, motion })
-  current.current = { flavour, litres, motion }
+  const animateBottle = motion === true && !storyOpen && !crateOpen
+  const current = useRef({ flavour, litres, animateBottle })
+  current.current = { flavour, litres, animateBottle }
   const milk = milkFlavours[flavour]
   const index = flavours.indexOf(flavour)
   const rotating = motion === true && inView && !overControl && !keyboardFocus && !storyOpen && !crateOpen
@@ -73,7 +74,7 @@ export function MilkHero({ onStory, storyOpen, catalogueHref }: Props) {
     void import('@/lib/milk-scene').then(({ createMilkScene: create }) => {
       if (cancelled || !canvas.current) return
       renderer = create(canvas.current, () => { if (!cancelled) setReady(false) })
-      renderer.setMotion(current.current.motion === true)
+      renderer.setMotion(current.current.animateBottle)
       renderer.setFlavour(current.current.flavour)
       renderer.setVolume(current.current.litres)
       scene.current = renderer
@@ -83,7 +84,7 @@ export function MilkHero({ onStory, storyOpen, catalogueHref }: Props) {
   }, [preferenceReady])
 
   useEffect(() => { scene.current?.setFlavour(flavour) }, [flavour])
-  useEffect(() => { scene.current?.setMotion(motion === true) }, [motion])
+  useEffect(() => { scene.current?.setMotion(animateBottle) }, [animateBottle])
   useEffect(() => { scene.current?.setVolume(litres) }, [litres])
 
   useEffect(() => {
@@ -195,7 +196,7 @@ function BottleFallback({ flavour }: { flavour: MilkFlavour }) {
         <rect x="165" y="69" width="70" height="38" rx="6" fill={flavour === 'cow' ? '#243240' : milk.colour} />
         <rect x="165" y="69" width="70" height="38" rx="6" fill="url(#cap-ribs)" />
         <rect x="166" y="108" width="68" height="8" rx="4" fill="url(#bottle-rim)" />
-        <image href={logo} x="172" y="260" width="56" height="56" />
+        <image crossOrigin="anonymous" href={logo} x="172" y="260" width="56" height="56" />
         <g fill="#26333c" textAnchor="middle">
           <text x="200" y="340" fontFamily="Georgia, serif" fontWeight="bold" fontSize="18">Karaimeendar</text>
           <text x="200" y="357" fontFamily="sans-serif" fontWeight="bold" fontSize="9" letterSpacing="3">DAIRY</text>

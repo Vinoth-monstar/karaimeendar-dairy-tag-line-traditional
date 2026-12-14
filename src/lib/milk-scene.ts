@@ -148,6 +148,7 @@ function rgb(hex: string): Vec3 {
 export function createMilkScene(canvas: HTMLCanvasElement, onUnavailable: () => void) {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'low-power', premultipliedAlpha: false })
   if (!gl) throw new Error('3D context unavailable')
+  const maxPixelRatio = window.matchMedia('(pointer: coarse)').matches ? 1.5 : 1.75
 
   const buffers: WebGLBuffer[] = []
   const shaders: WebGLShader[] = []
@@ -323,7 +324,7 @@ export function createMilkScene(canvas: HTMLCanvasElement, onUnavailable: () => 
     size += (targetSize - size) * ease
     tiltX += (pointerX - tiltX) * ease
     tiltY += (pointerY - tiltY) * ease
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.75)
+    const ratio = Math.min(window.devicePixelRatio || 1, maxPixelRatio)
     const width = Math.round(canvas.clientWidth * ratio), height = Math.round(canvas.clientHeight * ratio)
     if (!width || !height) return
     if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height }
