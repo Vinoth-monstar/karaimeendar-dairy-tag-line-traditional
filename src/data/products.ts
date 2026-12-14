@@ -1,3 +1,5 @@
+import type { Language } from './storefront-language'
+
 export type Category = 'all' | 'milk' | 'dairy' | 'beverages' | 'essentials'
 export type Product = {
   id: string
@@ -44,5 +46,10 @@ export const products: Product[] = [
 ]
 
 export const featuredIds = ['cow-milk', 'cow-curd', 'cow-milk-ghee', 'paneer', 'rose-milk', 'badam-milk', 'cow-milk-butter', 'palkova']
-export const enquiryUrl = (name?: string) => `https://wa.me/919843031867?text=${encodeURIComponent(name ? `Hello Karaimeendar Dairy! I would like to enquire about ${name}. Please share the available sizes and price.` : 'Hello Karaimeendar Dairy! I would like to know more about your products and availability.')}`
+export function enquiryUrl(name?: string, language: Language = 'en') {
+  const message = language === 'ta'
+    ? (name ? `வணக்கம் Karaimeendar பால் பண்ணை! ${name} பற்றிய இன்றைய இருப்பு, அளவுகள் மற்றும் விலையைத் தெரிவிக்கவும்.` : 'வணக்கம் Karaimeendar பால் பண்ணை! உங்கள் பொருட்கள் மற்றும் இன்றைய இருப்பு பற்றி அறிய விரும்புகிறேன்.')
+    : (name ? `Hello Karaimeendar Dairy! I would like to enquire about ${name}. Please share the available sizes and price.` : 'Hello Karaimeendar Dairy! I would like to know more about your products and availability.')
+  return 'https://wa.me/919843031867?text=' + encodeURIComponent(message)
+}
 export const directionsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Karaimeendar Dairy, 36/2341, West Vandikkara Street, Thanjavur 613001 Tamil Nadu')

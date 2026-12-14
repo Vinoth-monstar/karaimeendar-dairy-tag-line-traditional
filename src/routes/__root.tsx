@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react'
-import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
-import { seoConfig, seoHead } from '@/lib/monstarx/seo'
+import { HeadContent, Outlet, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
+import { MilkSelectionProvider } from '@/components/MilkSelection'
+import { languagePages } from '@/data/storefront-language'
+import { storefrontSeo } from '@/lib/storefront-seo'
+import { absoluteUrl, seoConfig, seoHead } from '@/lib/monstarx/seo'
 
 import appCss from '../styles.css?url'
 
@@ -8,11 +11,20 @@ export const Route = createRootRoute({
   // Titles, descriptions, social cards and structured data for every page come from the SEO/GEO tab
   // (src/seo.config.ts). A page that wants its own title sets head() in its own route file.
   head: (ctx) => {
-    const seo = seoHead(ctx)
+    const path = ctx.matches.at(-1)?.pathname ?? '/'
+    const config = storefrontSeo(path)
+    const seo = seoHead(ctx, config)
+    const pages = languagePages(path)
+    const alternates = pages && config.siteUrl ? [
+      { rel: 'alternate', hrefLang: 'en-IN', href: absoluteUrl(pages.en) },
+      { rel: 'alternate', hrefLang: 'ta-IN', href: absoluteUrl(pages.ta) },
+      { rel: 'alternate', hrefLang: 'x-default', href: absoluteUrl(pages.en) },
+    ] : []
     return {
       ...seo,
       links: [
         ...seo.links,
+        ...alternates,
         { rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' },
         { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
         { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png', sizes: '180x180' },
@@ -31,8 +43,9 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: ReactNode }) {
+  const path = useRouterState({ select: state => state.location.pathname })
   return (
-    <html lang={seoConfig.locale || 'en'}>
+    <html lang={storefrontSeo(path).locale || 'en'}>
       <head>
         <HeadContent />
       </head>
@@ -45,7 +58,7 @@ function RootDocument({ children }: { children: ReactNode }) {
 }
 
 function RootLayout() {
-  return <Outlet />
+  return <MilkSelectionProvider><Outlet /></MilkSelectionProvider>
 }
 
 function NotFound() {

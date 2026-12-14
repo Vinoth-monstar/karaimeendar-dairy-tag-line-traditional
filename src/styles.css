@@ -85,3 +85,30 @@ p, h1, h2, h3, address { overflow-wrap: anywhere; }
   .story-dialog button, .story-dialog a { min-height: 44px; min-width: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } .hero-drift, .story-image { animation: none !important; } .reveal-pending { opacity: 1; transform: none; } }
+
+.language-switch { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; font: 650 12px/1.4 var(--font-sans); letter-spacing: normal; }
+.language-switch > * { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; min-height: 44px; padding-inline: 7px; }
+.language-switch a { text-decoration: underline; text-underline-offset: 4px; }
+.language-switch a:focus-visible { outline-color: currentColor; outline-offset: -3px; }
+.language-switch [aria-current] { opacity: .8; }
+html:lang(ta) { --font-sans: "Manrope", "Noto Sans Tamil", "Tamil Sangam MN", system-ui, sans-serif; --font-display: "DM Serif Display", "Noto Serif Tamil", "Tamil Sangam MN", serif; }
+html:lang(ta) :is(h1,h2,h3,.eyebrow,.contact-label,.pour-location,.pour-caption,.flavour-stepper strong) { letter-spacing: normal; line-height: 1.45; }
+html:lang(ta) .pour-intro h1 em { font-size: .77em; font-style: normal; }
+html:lang(ta) .tamil-word { max-width: 43%; color: #fff7dc; font: 750 clamp(30px, 7.6cqw, 145px)/1.45 var(--font-display); letter-spacing: -.035em; text-shadow: 0 .025em 0 #dccba8, 0 .06em 0 #bdab8b, 0 .10em .08em #5b482e45; white-space: nowrap; }
+html:lang(ta) [data-motion="playing"] .tamil-word > span { animation: cream-arrives .85s ease-out both; }
+html:lang(ta) :is(.pour-feature,.pour-story,.pour-footer a,.pour-footer button,.flavour-stepper) { min-width: 0; }
+html:lang(ta) .volume-window { line-height: 1.65; }
+@media (max-width: 700px) {
+  html:lang(ta) .pour-intro h1 { font-size: clamp(19px, 5vw, 25px); }
+  html:lang(ta) .flavour-stepper strong { min-width: 0; font-size: 16px; }
+  html:lang(ta) .pour-controls { grid-template-columns: minmax(0, 1fr) auto; }
+  html:lang(ta) .pour-story { font-size: 11px; }
+  html:lang(ta) .collection-section h2 { font-size: clamp(30px, 7.5vw, 44px); }
+}
+html:lang(ta) .brand-subtitle { letter-spacing: normal; }
+@media (max-width: 700px) {
+  html:lang(ta) .tamil-word { font-size: clamp(30px, 8.8cqw, 60px); }
+  html:lang(ta) .tamil-word.cream-left { right: 63%; }
+  html:lang(ta) .tamil-word.cream-right { left: 63%; }
+  html:lang(ta) :is(.pour-location,.volume-picker > span,.pour-caption) { font-size: 10px; letter-spacing: normal; }
+}

@@ -1,11 +1,13 @@
+import { languageOf } from '@/data/storefront-language'
+import { storefrontSeo } from '@/lib/storefront-seo'
 import { pageSeo } from '@/lib/monstarx/seo'
 
 export function DairyQuestions({ path }: { path: string }) {
-  const questions = pageSeo(path).faq
+  const questions = pageSeo(path, storefrontSeo(path)).faq
   if (!questions.length) return null
   return (
     <section className="page-width py-12 sm:py-16" aria-labelledby="dairy-questions">
-      <h2 id="dairy-questions" className="font-display text-3xl text-navy sm:text-4xl">Questions about our paalpannai</h2>
+      <h2 id="dairy-questions" className="font-display text-3xl text-navy sm:text-4xl">{languageOf(path) === 'ta' ? 'பால் பண்ணை பற்றிய கேள்விகள்' : 'Questions about our paalpannai'}</h2>
       <div className="mt-6 divide-y divide-line border-y border-line">
         {questions.map(({ q, a }) => (
           <details key={q} className="py-1">

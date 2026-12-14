@@ -16,6 +16,8 @@ import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as IconsFilenameRouteImport } from './routes/icons.$filename'
+import { Route as TaIndexRouteImport } from './routes/ta/index'
+import { Route as TaDairyProductsRouteImport } from './routes/ta/dairy-products'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiFilesSplatRouteImport } from './routes/api/files.$'
 
@@ -54,6 +56,16 @@ const IconsFilenameRoute = IconsFilenameRouteImport.update({
   path: '/icons/$filename',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TaIndexRoute = TaIndexRouteImport.update({
+  id: '/ta/',
+  path: '/ta/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TaDairyProductsRoute = TaDairyProductsRouteImport.update({
+  id: '/ta/dairy-products',
+  path: '/ta/dairy-products',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -73,6 +85,8 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/icons/$filename': typeof IconsFilenameRoute
+  '/ta/dairy-products': typeof TaDairyProductsRoute
+  '/ta/': typeof TaIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
 }
@@ -84,6 +98,8 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/icons/$filename': typeof IconsFilenameRoute
+  '/ta/dairy-products': typeof TaDairyProductsRoute
+  '/ta': typeof TaIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
 }
@@ -96,6 +112,8 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/icons/$filename': typeof IconsFilenameRoute
+  '/ta/dairy-products': typeof TaDairyProductsRoute
+  '/ta/': typeof TaIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
 }
@@ -109,6 +127,8 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/icons/$filename'
+    | '/ta/dairy-products'
+    | '/ta/'
     | '/api/auth/$'
     | '/api/files/$'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +140,8 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/icons/$filename'
+    | '/ta/dairy-products'
+    | '/ta'
     | '/api/auth/$'
     | '/api/files/$'
   id:
@@ -131,6 +153,8 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/icons/$filename'
+    | '/ta/dairy-products'
+    | '/ta/'
     | '/api/auth/$'
     | '/api/files/$'
   fileRoutesById: FileRoutesById
@@ -143,6 +167,8 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   IconsFilenameRoute: typeof IconsFilenameRoute
+  TaDairyProductsRoute: typeof TaDairyProductsRoute
+  TaIndexRoute: typeof TaIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiFilesSplatRoute: typeof ApiFilesSplatRoute
 }
@@ -198,6 +224,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IconsFilenameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ta/': {
+      id: '/ta/'
+      path: '/ta'
+      fullPath: '/ta/'
+      preLoaderRoute: typeof TaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ta/dairy-products': {
+      id: '/ta/dairy-products'
+      path: '/ta/dairy-products'
+      fullPath: '/ta/dairy-products'
+      preLoaderRoute: typeof TaDairyProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -223,6 +263,8 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   IconsFilenameRoute: IconsFilenameRoute,
+  TaDairyProductsRoute: TaDairyProductsRoute,
+  TaIndexRoute: TaIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiFilesSplatRoute: ApiFilesSplatRoute,
 }

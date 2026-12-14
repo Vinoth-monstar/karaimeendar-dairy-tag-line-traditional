@@ -1,6 +1,7 @@
 /** Browser-only bottle renderer. Loaded by MilkHero after hydration; no platform dependencies. */
 import { logo } from '@/data/products'
-import { milkFlavours } from '@/data/milk-flavours'
+import type { Language } from '@/data/storefront-language'
+import { milkFlavours, flavoursFor } from '@/data/milk-flavours'
 import type { MilkFlavour } from '@/data/milk-flavours'
 
 type Vec3 = [number, number, number]
@@ -145,7 +146,7 @@ function rgb(hex: string): Vec3 {
   return [1, 3, 5].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255) as Vec3
 }
 
-export function createMilkScene(canvas: HTMLCanvasElement, onUnavailable: () => void) {
+export function createMilkScene(canvas: HTMLCanvasElement, onUnavailable: () => void, language: Language = 'en') {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'low-power', premultipliedAlpha: false })
   if (!gl) throw new Error('3D context unavailable')
   const maxPixelRatio = window.matchMedia('(pointer: coarse)').matches ? 1.5 : 1.75
@@ -264,7 +265,7 @@ export function createMilkScene(canvas: HTMLCanvasElement, onUnavailable: () => 
   const seal = new Image()
   function paintLabel() {
     const c = context!
-    const current = milkFlavours[flavour]
+    const current = flavoursFor(language)[flavour]
     c.fillStyle = current.milk
     c.fillRect(0, 0, 1024, 1024)
     c.fillStyle = '#26333c'
@@ -279,10 +280,10 @@ export function createMilkScene(canvas: HTMLCanvasElement, onUnavailable: () => 
       c.restore()
     }
     c.font = 'bold 34px Georgia, serif'; c.fillText('Karaimeendar', 512, 606)
-    c.font = '700 17px sans-serif'; c.fillText('D  A  I  R  Y', 512, 637)
+    c.font = '700 17px sans-serif'; c.fillText(language === 'ta' ? 'பால் பண்ணை' : 'D  A  I  R  Y', 512, 637)
     c.fillRect(448, 656, 128, 2)
     c.font = 'bold 33px sans-serif'; c.fillText(current.name.toUpperCase(), 512, 716)
-    c.font = '600 15px sans-serif'; c.fillText('T H A N J A V U R', 512, 768)
+    c.font = '600 15px sans-serif'; c.fillText(language === 'ta' ? 'தஞ்சாவூர்' : 'T H A N J A V U R', 512, 768)
     gl!.bindTexture(gl!.TEXTURE_2D, texture)
     gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.RGBA, gl!.RGBA, gl!.UNSIGNED_BYTE, label)
   }
