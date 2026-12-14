@@ -134,7 +134,7 @@ export function MilkHero({ onStory, storyOpen, catalogueHref }: Props) {
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false) }}>
       <div className="pour-stage">
         <div className="pour-intro"><p className="pour-location"><MapPin size={13} /> Thanjavur, Tamil Nadu</p>
-          <h1 id="hero-heading">A little tradition.<br /><em>In every pour.</em></h1>
+          <h1 id="hero-heading">Karaimeendar<br /><em>Paalpannai</em></h1>
           <p className="pour-description">{milk.description}</p>
         </div>
         <div className="volume-picker"><span>Requested volume</span>
