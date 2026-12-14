@@ -15,6 +15,25 @@ npm run db:migrate:local         # creates the tables in the local D1 database
 npm run dev                      # http://localhost:3000
 ```
 
+## Storefront and 3D hero
+
+The storefront keeps the full 19-product catalogue and its WhatsApp, telephone, email and directions links.
+The hero lets visitors choose Cow Milk, Rose Milk or Badam Milk, with matching bottle labels and colours.
+The bottle is an illustration; it does not represent a specific pack size or actual packaging.
+
+- `src/components/MilkHero.tsx` owns the flavour controls, motion toggle and server-rendered SVG fallback.
+- `src/lib/milk-scene.ts` draws the bottle, milk ribbon and splash with native WebGL. It loads after hydration,
+  adds no dependencies, stops drawing off screen or in a hidden tab, and releases its resources on unmount.
+- `src/data/milk-flavours.ts` defines the three hero variants. The catalogue remains in `src/data/products.ts`.
+- Motion follows `prefers-reduced-motion`; visitors can also pause it. The SVG remains available when WebGL
+  is unavailable or its context is lost. Catalogue content and contact links work without the renderer.
+
+Before pushing changes, run `npm run typecheck` and `npm run build`. Check desktop and mobile layouts,
+flavour selection, pause/play, the mobile menu, category filters, all 19 products and story navigation.
+Keep changes in app-owned files and follow `MONSTARX.md`; do not edit managed service helpers or generated
+routes, commit secrets/build output, or change the SEO settings file by hand. A GitHub push must be followed by
+verification in MonstarX; this repository does not itself configure automatic GitHub-to-MonstarX sync.
+
 ## Deploy to Cloudflare Workers
 
 ```bash
