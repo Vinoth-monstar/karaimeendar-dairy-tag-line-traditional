@@ -6,7 +6,7 @@
 import type { SeoConfig } from '@/lib/monstarx/seo'
 
 export const seo: SeoConfig = {
-  "siteUrl": "https://www.karaimeendarpaalpannai.com",
+  "siteUrl": "https://karaimeendarpaalpannai.com",
   "siteName": "Karaimeendar Paalpannai",
   "defaultTitle": "Karaimeendar Paalpannai | Milk & Dairy in Thanjavur",
   "titleTemplate": "%s",
@@ -25,8 +25,8 @@ export const seo: SeoConfig = {
   ],
   "locale": "en-IN",
   "themeColor": "",
-  "image": "https://files.monstarx.app/l6srheyacy/public/images/cow-milk.webp",
-  "imageAlt": "Cow milk in a clear bottle and tumbler, an illustrative Karaimeendar Dairy product photograph.",
+  "image": "https://raw.githubusercontent.com/Vinoth-monstar/karaimeendar-dairy-tag-line-traditional/a96cde7553b3937f4326b61b26afaab83c69cb6c/public/social/karaimeendar-paalpannai.jpg",
+  "imageAlt": "Karaimeendar Paalpannai, Thanjavur. The dairy seal and Tamil name beside milk being poured into a glass, a milk bottle and a bowl of curd.",
   "twitterSite": "",
   "twitterCard": "summary_large_image",
   "indexable": true,
