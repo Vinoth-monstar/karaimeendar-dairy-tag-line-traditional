@@ -18,10 +18,10 @@ npm run dev                      # http://localhost:3000
 ## Storefront and 3D hero
 
 The storefront keeps the full 19-product catalogue and its WhatsApp, telephone, email and directions links.
-The hero lets visitors choose Cow Milk, Rose Milk or Badam Milk, with matching bottle labels and colours.
-The bottle is an illustration; it does not represent a specific pack size or actual packaging.
+Choosing Cow, Rose or Badam Milk replays a falling stream, a rising 3D bottle and a milk splash.
+The volume selector resizes the illustrated bottle. Visitors can add requested volumes to a crate and enquire about pack sizes and prices on WhatsApp.
 
-- `src/components/MilkHero.tsx` owns the flavour controls, motion toggle and server-rendered SVG fallback.
+- `src/components/MilkHero.tsx` owns the interactive lettering, flavour and volume controls, enquiry crate and server-rendered bottle fallback.
 - `src/lib/milk-scene.ts` draws the bottle, milk ribbon and splash with native WebGL. It loads after hydration,
   adds no dependencies, stops drawing off screen or in a hidden tab, and releases its resources on unmount.
 - `src/data/milk-flavours.ts` defines the three hero variants. The catalogue remains in `src/data/products.ts`.

@@ -1,23 +1,55 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Pause, Play, Sparkles } from 'lucide-react'
-import { enquiryUrl } from '@/data/products'
+import type { CSSProperties, PointerEvent } from 'react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ShoppingBasket, MapPin, Pause, Play, Plus, X } from 'lucide-react'
+import { enquiryUrl, logo } from '@/data/products'
 import { milkFlavours } from '@/data/milk-flavours'
 import type { MilkFlavour } from '@/data/milk-flavours'
 import type { createMilkScene } from '@/lib/milk-scene'
 
 type Props = { onStory: (id: string) => void; catalogueHref: string }
+type CrateItem = { flavour: MilkFlavour; litres: number; count: number }
 const flavours: MilkFlavour[] = ['cow', 'rose', 'badam']
-const productIds = { cow: 'cow-milk', rose: 'rose-milk', badam: 'badam-milk' }
+const volumes = [0.5, 1, 2]
+const glyphs = 'COWRSEBADMILK'
+const volumeLabel = (litres: number) => litres === 0.5 ? '½ L' : `${litres} L`
+
+function CreamWord({ word, side }: { word: string; side: 'left' | 'right' }) {
+  function wobble(event: PointerEvent<HTMLSpanElement>) {
+    const glyph = event.currentTarget
+    if (glyph.closest('[data-motion="paused"]') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    glyph.getAnimations().forEach(animation => animation.cancel())
+    glyph.animate([
+      { transform: 'scale(1) rotate(0)' }, { transform: 'scale(1.14,.82) rotate(-8deg)', offset: .18 },
+      { transform: 'scale(.94,1.12) rotate(6deg)', offset: .43 }, { transform: 'scale(1.04,.96) rotate(-2deg)', offset: .7 },
+      { transform: 'scale(1) rotate(0)' },
+    ], { duration: 660, easing: 'ease-in-out' })
+  }
+  return <div className={`cream-word cream-${side}`} data-length={word.length} aria-hidden="true">
+    {Array.from(word, (letter, index) => <span className="cream-cell" data-letter={letter} key={index} style={{ '--order': index } as CSSProperties}>
+      <span className="cream-glyph" onPointerEnter={wobble} style={{ backgroundPositionX: `${glyphs.indexOf(letter) / (glyphs.length - 1) * 100}%` }} />
+    </span>)}
+  </div>
+}
 
 export function MilkHero({ onStory, catalogueHref }: Props) {
   const [flavour, setFlavour] = useState<MilkFlavour>('cow')
-  const [motion, setMotion] = useState(false)
+  const [litres, setLitres] = useState(1)
+  const [motion, setMotion] = useState<boolean | null>(null)
+  const preferenceReady = motion !== null
   const [ready, setReady] = useState(false)
+  const [intro, setIntro] = useState(true)
+  const [crate, setCrate] = useState<CrateItem[]>([])
+  const [addition, setAddition] = useState(0)
+  const [announcement, setAnnouncement] = useState('')
   const canvas = useRef<HTMLCanvasElement>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
   const scene = useRef<ReturnType<typeof createMilkScene> | null>(null)
-  const current = useRef({ flavour, motion })
-  current.current = { flavour, motion }
+  const current = useRef({ flavour, litres, motion })
+  current.current = { flavour, litres, motion }
   const milk = milkFlavours[flavour]
+  const index = flavours.indexOf(flavour)
+  const count = crate.reduce((total, item) => total + item.count, 0)
+  const request = crate.map(item => `${item.count} × ${volumeLabel(item.litres)} ${milkFlavours[item.flavour].name}`).join(', ')
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -28,57 +60,84 @@ export function MilkHero({ onStory, catalogueHref }: Props) {
   }, [])
 
   useEffect(() => {
+    if (!preferenceReady) return
     let cancelled = false
     let renderer: ReturnType<typeof createMilkScene> | undefined
-    // Import after hydration: Workers SSR never creates a canvas or a graphics context.
     void import('@/lib/milk-scene').then(({ createMilkScene: create }) => {
       if (cancelled || !canvas.current) return
       renderer = create(canvas.current, () => { if (!cancelled) setReady(false) })
+      renderer.setMotion(current.current.motion === true)
       renderer.setFlavour(current.current.flavour)
-      renderer.setMotion(current.current.motion)
+      renderer.setVolume(current.current.litres)
       scene.current = renderer
       setReady(true)
     }).catch(() => { if (!cancelled) setReady(false) })
     return () => { cancelled = true; renderer?.dispose(); scene.current = null }
-  }, [])
+  }, [preferenceReady])
 
   useEffect(() => { scene.current?.setFlavour(flavour) }, [flavour])
-  useEffect(() => { scene.current?.setMotion(motion) }, [motion])
+  useEffect(() => { scene.current?.setMotion(motion === true) }, [motion])
+  useEffect(() => { scene.current?.setVolume(litres) }, [litres])
+
+  function addToCrate() {
+    setCrate(items => {
+      const existing = items.find(item => item.flavour === flavour && item.litres === litres)
+      return existing
+        ? items.map(item => item === existing ? { ...item, count: item.count + 1 } : item)
+        : [...items, { flavour, litres, count: 1 }]
+    })
+    setAddition(n => n + 1)
+    setAnnouncement(`Added ${volumeLabel(litres)} ${milk.name}. ${count + 1} in your crate.`)
+  }
 
   return (
-    <section className="milk-hero" data-flavour={flavour} data-motion={motion ? 'playing' : 'paused'} aria-labelledby="hero-heading">
-      <div className="hero-intro">
-        <p className="hero-kicker"><span /> ROOTED IN THANJAVUR</p>
-        <h1 id="hero-heading">A little tradition.<br /><em>A lot of goodness.</em></h1>
-        <p>Your morning cup. Your favourite treat.<br />The familiar tastes that feel like home.</p>
-      </div>
-
-      <div className="hero-seal" aria-label="Traditional taste, pure quality"><Sparkles size={21} strokeWidth={1.3} /><span>TRADITIONAL<br />TASTE</span><span className="hero-seal-bottom">PURE QUALITY</span></div>
-      <div className="hero-type" aria-hidden="true"><span>PURE</span><span>GOODNESS<span className="hero-type-dot">.</span></span></div>
-
-      <div className="bottle-stage" data-ready={ready} role="img" aria-label={`Illustration of a Karaimeendar Dairy ${milk.name} bottle with a milk splash`}>
-        <div className="bottle-shadow" />
-        <BottleFallback flavour={flavour} />
-        <canvas ref={canvas} className="bottle-canvas" aria-hidden="true" />
-      </div>
-
-      <div className="hero-bottom">
-        <div className="hero-action">
-          <a href={catalogueHref} className="button-primary hero-shop">Explore our products <ArrowUpRight size={18} /></a>
-          <span>19 favourites. One neighbourhood dairy.</span>
+    <section className="milk-hero" data-flavour={flavour} data-ready={ready} data-motion={motion === null ? 'initialising' : motion ? 'playing' : 'paused'} aria-labelledby="hero-heading">
+      <div className="pour-stage">
+        <div className="pour-intro"><p className="pour-location"><MapPin size={13} /> Thanjavur, Tamil Nadu</p>
+          <h1 id="hero-heading">A little tradition.<br /><em>In every pour.</em></h1>
+          <p className="pour-description">{milk.description}</p>
         </div>
-        <div className="flavour-picker">
-          <span className="hero-kicker">PICK YOUR LITTLE JOY</span>
-          <div className="flavour-options" role="group" aria-label="Milk flavour">
-            {flavours.map((option) => <button key={option} type="button" aria-pressed={flavour === option} onClick={() => setFlavour(option)} className="flavour-option"><span className={`flavour-dot flavour-dot-${option}`} />{milkFlavours[option].name}</button>)}
-          </div>
+        <div className="volume-picker"><span>Requested volume</span>
+          <div role="group" aria-label="Requested volume">{volumes.map(size =>
+            <button type="button" aria-pressed={litres === size} key={size} onClick={() => setLitres(size)}>{volumeLabel(size)}</button>
+          )}</div>
+        </div>
+        <div key={`${flavour}-${ready}`} className="pour-words">
+          <CreamWord word={flavour.toUpperCase()} side="left" /><CreamWord word="MILK" side="right" />
+        </div>
+        <div className="pour-ground" />
+        <div className="pour-model" role="img" aria-label={`Illustration of a Karaimeendar Dairy ${milk.name} bottle in a milk splash`}>
+          <div className="still-bottle" style={{ '--bottle-scale': litres === 1 ? 1 : litres === 2 ? 1.14 : .82 } as CSSProperties}><BottleFallback flavour={flavour} /></div>
+          <canvas ref={canvas} aria-hidden="true" />
+        </div>
+        {intro && motion !== false && <div onAnimationEnd={event => { if (event.target === event.currentTarget) setIntro(false) }} className="opening-drop" aria-hidden="true"><i /></div>}
+      </div>
+      <div className="pour-controls">
+        <div className="pour-feature">
+          <span className="pour-caption">Featured milk <b>0{index + 1} / 03</b></span>
+          <div className="flavour-stepper"><button aria-label="Previous milk" onClick={() => setFlavour(flavours[(index + 2) % 3])}><ArrowLeft /></button>
+            <strong aria-live="polite">{milk.name}</strong>
+            <button aria-label="Next milk" onClick={() => setFlavour(flavours[(index + 1) % 3])}><ArrowRight /></button></div>
+        </div>
+        <button className="pour-story" onClick={() => onStory(`${flavour}-milk`)}><Play size={15} fill="currentColor" /> Watch the story</button>
+        <div className="pour-order">
+          <button className="add-crate" onClick={addToCrate}><Plus size={18} /> Add to crate <span className="volume-window"><span key={litres}>{volumeLabel(litres)}</span></span></button>
+          <button className="open-crate" onClick={() => dialog.current?.showModal()} aria-label={`View enquiry crate, ${count} ${count === 1 ? 'item' : 'items'}`}><ShoppingBasket size={21} /><span>{count}</span>
+            {addition > 0 && <i key={addition} className="crate-drop" aria-hidden="true" />}</button>
         </div>
       </div>
-
-      <div className="hero-product" aria-live="polite" aria-atomic="true"><span className="hero-product-index">0{flavours.indexOf(flavour) + 1} / 03</span><span key={flavour} className="hero-product-name">{milk.name}<small>{milk.subtitle}</small></span><button type="button" className="round-arrow" onClick={() => onStory(productIds[flavour])} aria-label={`Watch ${milk.name} story`}><ArrowRight size={19} /></button></div>
-      <div className="hero-footnote"><span>Bottle illustration · Packaging may vary</span>{ready && <button type="button" onClick={() => setMotion(!motion)} aria-label={motion ? 'Pause hero animations' : 'Play hero animations'} className="motion-toggle">{motion ? <Pause size={12} /> : <Play size={12} />}<span>{motion ? 'Pause motion' : 'Play motion'}</span></button>}</div>
-      <a href={catalogueHref} className="hero-scroll" aria-label="Scroll to our products"><ArrowDown size={16} /></a>
-      <a href={enquiryUrl(milk.name)} target="_blank" rel="noreferrer" className="hero-enquire">Enquire about {milk.name} <ArrowUpRight size={13} /></a>
+      <div className="pour-footer"><a href={catalogueHref}><ArrowDown size={14} /> Explore our products</a>
+        <button type="button" onClick={() => setMotion(!motion)} aria-label={motion ? 'Pause hero animations' : 'Play hero animations'}>{motion ? <Pause size={12} /> : <Play size={12} />} {motion ? 'Pause motion' : 'Play motion'}</button>
+      </div>
+      <span className="sr-only" role="status">{announcement}</span>
+      <dialog className="enquiry-crate" ref={dialog} aria-labelledby="crate-heading">
+        <div className="crate-heading"><h2 id="crate-heading">Your milk crate</h2><button aria-label="Close crate" onClick={() => dialog.current?.close()}><X size={21} /></button></div>
+        {crate.length ? <><p>Ask the dairy about availability, pack sizes and prices.</p><ul>
+          {crate.map(item => <li key={`${item.flavour}-${item.litres}`}><span><strong>{milkFlavours[item.flavour].name}</strong><small>{item.count} × {volumeLabel(item.litres)} requested</small></span>
+            <button aria-label={`Remove ${volumeLabel(item.litres)} ${milkFlavours[item.flavour].name}`} onClick={() => setCrate(items => items.filter(entry => entry !== item))}>Remove</button></li>)}
+        </ul><a className="button-primary" href={enquiryUrl(request)} target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowUpRight size={16} /></a></> :
+        <p>Your crate is empty. Choose a milk and add it to start an enquiry.</p>}
+      </dialog>
     </section>
   )
 }
@@ -87,8 +146,25 @@ function BottleFallback({ flavour }: { flavour: MilkFlavour }) {
   const milk = milkFlavours[flavour]
   return (
     <svg className="bottle-fallback" viewBox="0 0 400 600" fill="none" aria-hidden="true">
-      <defs><linearGradient id="bottle-glass" x1="130" y1="250" x2="282" y2="250" gradientUnits="userSpaceOnUse"><stop stopColor="#dddcd7" /><stop offset=".2" stopColor={milk.milk} /><stop offset=".65" stopColor={milk.milk} /><stop offset="1" stopColor="#d5d6d3" /></linearGradient><linearGradient id="bottle-shine" x1="135" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="white" stopOpacity="0" /><stop offset=".5" stopColor="white" stopOpacity=".8" /><stop offset="1" stopColor="white" stopOpacity="0" /></linearGradient></defs>
-      <g transform="rotate(-7 200 300)"><path d="M170 92h60v65c0 28 49 42 49 95v253c0 17-11 27-27 27H148c-16 0-27-10-27-27V252c0-53 49-67 49-95V92Z" fill="url(#bottle-glass)" stroke="#fff" strokeWidth="3" /><rect x="165" y="65" width="70" height="38" rx="9" fill={milk.colour} /><path d="M171 73h58m-58 7h58m-58 7h58m-58 7h58" stroke="white" strokeOpacity=".18" strokeWidth="2" /><path d="M122 272h156v211H122z" fill={milk.colour} /><path d="M123 281h154m-154 193h154" stroke="#f7f4e9" strokeWidth="1" /><circle cx="200" cy="310" r="12" fill="#f7f4e9" /><text x="200" y="349" textAnchor="middle" fill="#f7f4e9" fontFamily="sans-serif" fontWeight="800" fontSize="11">KARAIMEENDAR</text><text x="200" y="367" textAnchor="middle" fill="#f7f4e9" fontFamily="sans-serif" fontSize="8" letterSpacing="3">DAIRY</text><text x="200" y="408" textAnchor="middle" fill="#f7f4e9" fontFamily="Georgia, serif" fontWeight="bold" fontSize="29">{milk.name.split(' ')[0].toUpperCase()}</text><text x="200" y="440" textAnchor="middle" fill="#f7f4e9" fontFamily="Georgia, serif" fontWeight="bold" fontSize="29">MILK</text><text x="200" y="460" textAnchor="middle" fill="#f7f4e9" fontFamily="sans-serif" fontSize="6">TRADITIONAL TASTE · PURE QUALITY</text><path d="M147 248v254" stroke="url(#bottle-shine)" strokeWidth="19" strokeLinecap="round" /></g>
+      <defs>
+        <linearGradient id="bottle-glass"><stop stopColor="#c8c6bc" /><stop offset=".18" stopColor={milk.milk} /><stop offset=".45" stopColor={milk.milk} /><stop offset=".86" stopColor="#e5dfd2" /><stop offset="1" stopColor={milk.milk} /></linearGradient>
+        <linearGradient id="bottle-rim"><stop stopColor="#afb3b0" /><stop offset=".28" stopColor="white" /><stop offset=".78" stopColor="#d5d8d5" /><stop offset="1" stopColor="#8f928f" /></linearGradient>
+        <pattern id="cap-ribs" width="3" height="5" patternUnits="userSpaceOnUse"><path d="M1 0v5" stroke="white" strokeOpacity=".13" /></pattern>
+      </defs>
+      <g transform="rotate(-2 200 300)">
+        <path d="M170 92h60v65c0 28 49 42 49 95v253c0 17-11 27-27 27H148c-16 0-27-10-27-27V252c0-53 49-67 49-95V92Z" fill="url(#bottle-glass)" stroke="#e5e2d8" strokeWidth="2" />
+        <rect x="165" y="69" width="70" height="38" rx="6" fill={flavour === 'cow' ? '#243240' : milk.colour} />
+        <rect x="165" y="69" width="70" height="38" rx="6" fill="url(#cap-ribs)" />
+        <rect x="166" y="108" width="68" height="8" rx="4" fill="url(#bottle-rim)" />
+        <image href={logo} x="172" y="260" width="56" height="56" />
+        <g fill="#26333c" textAnchor="middle">
+          <text x="200" y="340" fontFamily="Georgia, serif" fontWeight="bold" fontSize="18">Karaimeendar</text>
+          <text x="200" y="357" fontFamily="sans-serif" fontWeight="bold" fontSize="9" letterSpacing="3">DAIRY</text>
+          <path d="M167 368h66" stroke="#26333c" />
+          <text x="200" y="393" fontFamily="sans-serif" fontWeight="bold" fontSize="16">{milk.name.toUpperCase()}</text>
+          <text x="200" y="413" fontFamily="sans-serif" fontSize="7" letterSpacing="2">THANJAVUR</text>
+        </g>
+      </g>
     </svg>
   )
 }
