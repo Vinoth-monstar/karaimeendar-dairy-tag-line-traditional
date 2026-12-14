@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "karaimeendar-dairy-storefront",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "main": "@tanstack/react-start/server-entry",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "karaimeendar-dairy-storefront-db",
+      "database_id": "7222eee2-221a-4e94-8e96-95430ecd95cd",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
