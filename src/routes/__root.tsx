@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { HeadContent, Outlet, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
+import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
+import { useStorefrontPath } from '@/components/StorefrontLanguage'
 import { MilkSelectionProvider } from '@/components/MilkSelection'
 import { languagePages } from '@/data/storefront-language'
 import { storefrontSeo } from '@/lib/storefront-seo'
@@ -43,7 +44,7 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: ReactNode }) {
-  const path = useRouterState({ select: state => state.location.pathname })
+  const path = useStorefrontPath()
   return (
     <html lang={storefrontSeo(path).locale || 'en'}>
       <head>
