@@ -89,6 +89,12 @@ export const seo: SeoConfig = {
       "summary": "This is the full product list for Karaimeendar Paalpannai in Thanjavur, grouped into milk, dairy products, flavoured drinks and homemade essentials. Each entry links to a product enquiry."
     },
     {
+      "path": "/favicon.ico"
+    },
+    {
+      "path": "/icons/$filename"
+    },
+    {
       "path": "/llms.txt"
     },
     {
@@ -101,6 +107,8 @@ export const seo: SeoConfig = {
   "paths": [
     "/",
     "/dairy-products",
+    "/favicon.ico",
+    "/icons/$filename",
     "/llms.txt",
     "/robots.txt",
     "/sitemap.xml"
