@@ -83,6 +83,12 @@ export const seo: SeoConfig = {
       "summary": "Karaimeendar Paalpannai, also known as Karaimeendar Dairy or Karaimeendar Paal Pannai, is a dairy shop at 36/2341, West Vandikkara Street, Thanjavur, Tamil Nadu 613001. The catalogue includes cow milk, curd, cow milk ghee, paneer, palkova, rose milk and badam milk."
     },
     {
+      "path": "/dairy-products",
+      "title": "Milk, Ghee & Paneer in Thanjavur | Karaimeendar Paalpannai",
+      "description": "Browse 19 products from Karaimeendar Paalpannai in Thanjavur, including cow milk, butter, ghee, paneer, palkova and flavoured milk. Enquire about today’s stock.",
+      "summary": "This is the full product list for Karaimeendar Paalpannai in Thanjavur, grouped into milk, dairy products, flavoured drinks and homemade essentials. Each entry links to a product enquiry."
+    },
+    {
       "path": "/llms.txt"
     },
     {
@@ -90,16 +96,11 @@ export const seo: SeoConfig = {
     },
     {
       "path": "/sitemap.xml"
-    },
-    {
-      "path": "/dairy-products",
-      "title": "Milk, Ghee & Paneer in Thanjavur | Karaimeendar Paalpannai",
-      "description": "Browse 19 products from Karaimeendar Paalpannai in Thanjavur, including cow milk, butter, ghee, paneer, palkova and flavoured milk. Enquire about today’s stock.",
-      "summary": "This is the full product list for Karaimeendar Paalpannai in Thanjavur, grouped into milk, dairy products, flavoured drinks and homemade essentials. Each entry links to a product enquiry."
     }
   ],
   "paths": [
     "/",
+    "/dairy-products",
     "/llms.txt",
     "/robots.txt",
     "/sitemap.xml"
